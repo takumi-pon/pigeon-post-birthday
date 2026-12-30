@@ -8,6 +8,7 @@ from itertools import permutations
 import random,time
 from datetime import datetime,date,timezone,timedelta
 W,H=256,248
+BONUS_LIMIT_SECONDS=300
 ANS=['ACEDB','D','GECAB','23549']
 WORDS=['ROOST ORDER','THE WITNESSES','RING CIPHER','SECRET NEST']
 ROWS=[('ABCDE',1,3),('DEFGC',1,2),('BAGFC',0,4),('GABDE',1,3),('ACFGE',0,4),('BEGAD',2,2)]
@@ -123,7 +124,7 @@ class Game:
             self.answers,self.clues,self.testimonies,self.rows=make_round(self.answers)
             self.stage=0
         elif self.stage==2:
-            self.stage=5 if self.early else 3 if self.elapsed<=60 else 4
+            self.stage=5 if self.early else 3 if self.elapsed<=BONUS_LIMIT_SECONDS else 4
         else:self.stage+=1
         self.answer='';self.feedback='';self.hint=False;self.cursor=0
     def activate(self,label):
@@ -177,7 +178,7 @@ class Game:
         P.rect(0,0,W,26,1);P.text(8,5,'PIGEON POST',7);P.text(8,15,'BIRTHDAY DELIVERY / 2026',4)
         if self.started is not None:
             secs=self.elapsed if self.elapsed is not None else max(0,time.monotonic()-self.started)
-            P.text(141,10,time_text(secs),9 if secs<=60 else 7)
+            P.text(141,10,time_text(secs),9 if secs<=BONUS_LIMIT_SECONDS else 7)
         for i in range(3):P.rect(199+16*i,8,11,11,9 if i<=self.stage-1 else 2);P.text(202+16*i,11,str(i+1),0 if i<self.stage else 4)
     def flock(self,t):
         P.rect(0,214,W,34,1);P.line(0,244,W,244,3)
